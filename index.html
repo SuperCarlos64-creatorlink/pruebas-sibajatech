@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Sibaja Tech — Páginas web para negocios desde $399 MXN. Promos automáticas: Black Friday 20% hasta el 7 de diciembre de 2026 y Año Nuevo 30% del 1 al 15 de enero de 2027. Borrador sin costo ni compromiso." />
+    <link rel="icon" type="image/png" href="logo-sibaja-tech.png" />
+    <title>Sibaja Tech — Páginas web para tu negocio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #060a13;
+        --bg-2: #0a1120;
+        --panel: #0d1626;
+        --panel-2: #101c33;
+        --line: rgba(120, 180, 255, 0.16);
+        --line-strong: rgba(120, 180, 255, 0.32);
+        --ink: #eef4ff;
+        --ink-2: #a9bcd9;
+        --ink-3: #7186a5;
+        --accent: #38e1ff;
+        --accent-deep: #0e9dc4;
+        --wa: #25d366;
+        --wa-deep: #128c4b;
+        --amber: #ffb02e;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #eef3fa;
+          --bg-2: #e3ebf7;
+          --panel: #ffffff;
+          --panel-2: #f2f7ff;
+          --line: rgba(13, 60, 110, 0.14);
+          --line-strong: rgba(13, 60, 110, 0.3);
+          --ink: #0a1526;
+          --ink-2: #3d5170;
+          --ink-3: #647b99;
+          --accent: #0284c7;
+          --accent-deep: #0369a1;
+          --shadow: 0 24px 50px rgba(15, 50, 90, 0.14);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Archivo", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+      ::selection { background: var(--accent); color: #04121c; }
+      h1, h2, h3 { font-family: "Bricolage Grotesque", "Archivo", sans-serif; line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+      p { margin: 0; }
+      a { color: inherit; }
+      .mono { font-family: "JetBrains Mono", monospace; }
+      .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+
+      /* ---------- background decor ---------- */
+      .bg-grid {
+        position: fixed; inset: 0; z-index: -2; pointer-events: none;
+        background-image:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 56px 56px;
+        opacity: 0.35;
+        mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 75%);
+      }
+      .bg-glow {
+        position: fixed; inset: 0; z-index: -3; pointer-events: none;
+        background:
+          radial-gradient(640px 420px at 85% -60px, rgba(56, 225, 255, 0.16), transparent 65%),
+          radial-gradient(560px 420px at 8% 30%, rgba(37, 211, 102, 0.07), transparent 65%),
+          var(--bg);
+      }
+      @media (prefers-color-scheme: light) {
+        .bg-glow {
+          background:
+            radial-gradient(640px 420px at 85% -60px, rgba(2, 132, 199, 0.12), transparent 65%),
+            radial-gradient(560px 420px at 8% 30%, rgba(37, 211, 102, 0.08), transparent 65%),
+            var(--bg);
+        }
+      }
+
+      /* ---------- nav ---------- */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 78%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0; }
+      .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+      .brand .mark-img {
+        width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none;
+        border: 2px solid var(--line-strong);
+        box-shadow: 0 6px 18px rgba(56, 225, 255, 0.3);
+      }
+      .brand em { font-style: normal; color: var(--accent); }
+      .nav nav { margin-left: auto; display: flex; align-items: center; gap: 0.25rem; }
+      .nav nav a {
+        text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--ink-2);
+        padding: 0.55rem 0.8rem; border-radius: 10px; min-height: 2.75rem; display: inline-flex; align-items: center;
+        transition: color .2s, background .2s;
+      }
+      .nav nav a:hover { color: var(--ink); background: var(--panel-2); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+        min-height: 3rem; padding: 0.7rem 1.35rem; border-radius: 999px;
+        font-weight: 700; font-size: 1rem; text-decoration: none; border: 1px solid transparent;
+        transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        cursor: pointer; white-space: nowrap;
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn-wa { background: var(--wa); color: #04160b; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.32); }
+      .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(37, 211, 102, 0.42); }
+      .btn-ghost { border-color: var(--line-strong); color: var(--ink); background: color-mix(in srgb, var(--panel) 60%, transparent); }
+      .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+      .btn-nav { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: 0.95rem; }
+      .btn svg { flex: none; }
+      @media (max-width: 720px) {
+        .brand { font-size: 1.15rem; }
+        .nav { flex-wrap: wrap; row-gap: 0.35rem; }
+        .nav nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: none; }
+        .nav nav::-webkit-scrollbar { display: none; }
+        .nav nav a { white-space: nowrap; }
+        .nav .btn-nav { margin-left: auto; }
+        header .nav nav { order: 3; }
+        .nav > nav { flex: 1 1 100%; }
+      }
+
+      /* ---------- Black Friday promo ---------- */
+      .bf-topbar {
+        background: #050505; color: #fff; text-align: center;
+        padding: 0.6rem 1rem; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.02em;
+        border-bottom: 2px solid var(--amber);
+      }
+      .bf-topbar b { color: var(--amber); }
+      .bf-topbar a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+      .bf-banner {
+        margin-top: 1.2rem; border-radius: 20px; overflow: hidden;
+        background: #05070d; color: #fff; border: 1.5px solid var(--amber);
+        box-shadow: 0 18px 44px rgba(255, 176, 46, 0.22);
+      }
+      .bf-banner-top {
+        background: var(--amber); color: #1a0f00; padding: 0.65rem 1.1rem;
+        display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; justify-content: space-between;
+      }
+      .bf-banner-top strong { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; }
+      .bf-banner-top span { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      .bf-banner-body { padding: 1.1rem 1.1rem 1.2rem; }
+      .bf-banner-body p { color: #d6e2f2; font-size: 0.96rem; line-height: 1.5; }
+      .bf-banner-body p b { color: #fff; }
+      .bf-off { color: var(--amber); font-weight: 800; }
+      .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; margin: 1rem 0 0.8rem; }
+      .cd-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 0.65rem 0.3rem; text-align: center; }
+      .cd-box .num { display: block; font-family: "JetBrains Mono", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1; color: #fff; }
+      .cd-box .lbl { display: block; margin-top: 0.35rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9db0cc; }
+      .bf-ends { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: #9db0cc; }
+      .bf-next { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed rgba(255,255,255,0.22); font-size: 0.85rem; color: #b9c9e0; }
+      .bf-next b { color: var(--accent); }
+      .off-badge {
+        display: inline-flex; align-items: center; gap: 0.3rem;
+        background: #050505; color: var(--amber); border: 1px solid var(--amber);
+        font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 0.32rem 0.65rem; border-radius: 999px; margin-bottom: 0.55rem;
+      }
+      @media (prefers-color-scheme: light) {
+        .off-badge { background: #111827; }
+      }
+      .price-old { color: var(--ink-3); font-size: 0.92rem; margin-top: 0.15rem; }
+      .price-old s { color: var(--ink-3); }
+      .price-old .save { color: #128c4b; font-weight: 700; }
+      @media (prefers-color-scheme: dark) {
+        .price-old .save { color: var(--wa); }
+      }
+      /* Promo automática: variantes Año Nuevo y estados ocultos */
+      .promo-hidden { display: none !important; }
+      .bf-topbar.ny { border-bottom-color: var(--accent); }
+      .bf-topbar.ny b { color: var(--accent); }
+      .bf-banner.ny { border-color: var(--accent); box-shadow: 0 18px 44px rgba(56, 225, 255, 0.22); }
+      .bf-banner.ny .bf-banner-top { background: var(--accent); color: #04121c; }
+      .bf-banner.ny .bf-off { color: var(--accent); }
+      .bf-banner.soon { border-color: var(--line-strong); box-shadow: var(--shadow); }
+      .bf-banner.soon .bf-banner-top { background: var(--panel-2); color: var(--ink); }
+      .bf-banner.soon .bf-off { color: var(--accent); }
+      .off-badge.ny { color: var(--accent); border-color: var(--accent); }
+
+      /* ---------- hero ---------- */
+      .hero { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+      @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+      .hero-tag {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-family: "JetBrains Mono", monospace; font-size: 0.8rem; font-weight: 600;
+        color: var(--accent); border: 1px solid var(--line-strong); border-radius: 999px;
+        padding: 0.45rem 0.9rem; background: color-mix(in srgb, var(--panel) 70%, transparent);
+      }
+      .hero-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); animation: pulse 1.8s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); } 55% { box-shadow: 0 0 0 7px rgba(37, 211, 102, 0); } }
+      .hero h1 { font-size: clamp(2.5rem, 6.2vw, 4.3rem); font-weight: 800; margin: 1.1rem 0 1rem; }
+      .hero h1 .hl { color: var(--accent); position: relative; white-space: nowrap; }
+      .hero h1 .hl::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0.06em; height: 0.32em;
+        background: color-mix(in srgb, var(--accent) 26%, transparent); z-index: -1; border-radius: 3px;
+      }
+      .hero-sub { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--ink-2); max-width: 34rem; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+      .hero-points { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.6rem; color: var(--ink-2); font-size: 0.95rem; font-weight: 500; }
+      .hero-points span { display: inline-flex; align-items: center; gap: 0.45rem; }
+      .hero-points svg { color: var(--wa); flex: none; }
+
+      /* hero logo + code window */
+      .hero-visual { display: flex; flex-direction: column; align-items: center; }
+      .hero-logo {
+        --logo-size: min(235px, 58vw);
+        width: var(--logo-size); height: var(--logo-size); flex: none;
+        object-fit: cover; border-radius: 50%;
+        border: 2px solid var(--line-strong); position: relative; z-index: 2;
+        box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 8%, transparent), 0 22px 48px rgba(56, 225, 255, 0.28);
+        margin-bottom: -1.9rem;
+        animation: floaty 7s ease-in-out infinite;
+      }
+
+      .hero-visual .codewin { width: 100%; }
+
+      /* code window */
+      .codewin {
+        background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden;
+        transform: rotate(1.2deg);
+        animation: floaty 7s ease-in-out infinite;
+      }
+      @keyframes floaty { 0%, 100% { transform: rotate(1.2deg) translateY(0); } 50% { transform: rotate(1.2deg) translateY(-10px); } }
+      .codewin-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+      .codewin-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+      .codewin-bar i:nth-child(1) { background: #ff5f57; } .codewin-bar i:nth-child(2) { background: #febc2e; } .codewin-bar i:nth-child(3) { background: #28c840; }
+      .codewin-bar span { margin-left: 0.6rem; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--ink-3); }
+      .codewin pre { margin: 0; padding: 1.2rem 1.25rem 1.35rem; font-family: "JetBrains Mono", monospace; font-size: clamp(0.78rem, 1.6vw, 0.9rem); line-height: 1.75; overflow-x: auto; color: var(--ink-2); }
+      .tk-k { color: #ff7a93; } .tk-v { color: var(--accent); } .tk-s { color: #ffd479; } .tk-p { color: var(--ink); } .tk-c { color: var(--ink-3); }
+      .caret { display: inline-block; width: 8px; height: 1.05em; background: var(--accent); vertical-align: -0.18em; animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .codewin-foot { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.25rem; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--ink-2); background: var(--panel-2); }
+      .codewin-foot .ok { color: var(--wa); font-weight: 700; }
+
+      /* marquee */
+      .marquee { border-block: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 55%, transparent); overflow: hidden; padding: 0.85rem 0; }
+      .marquee-track { display: flex; gap: 2.6rem; width: max-content; animation: slide 26s linear infinite; }
+      .marquee-track span { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); display: inline-flex; align-items: center; gap: 2.6rem; white-space: nowrap; }
+      .marquee-track b { color: var(--accent); font-weight: 400; }
+      @keyframes slide { to { transform: translateX(-50%); } }
+
+      /* ---------- sections ---------- */
+      section { padding: clamp(3.2rem, 7vw, 5.5rem) 0; }
+      .sec-head { max-width: 44rem; margin-bottom: 2.4rem; }
+      .sec-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+      .sec-head h2 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); font-weight: 800; margin: 0.55rem 0 0.7rem; }
+      .sec-head p { color: var(--ink-2); font-size: 1.05rem; }
+
+      /* benefits */
+      .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+      @media (max-width: 980px) { .benefits { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .benefits { grid-template-columns: 1fr; } }
+      .benefit { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.4rem; transition: transform .2s ease, border-color .2s ease; }
+      .benefit:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+      .benefit .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); margin-bottom: 1rem; }
+      .benefit h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 0.4rem; }
+      .benefit p { color: var(--ink-2); font-size: 0.95rem; }
+
+      /* ---------- plans ---------- */
+      #planes { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--panel) 45%, transparent) 18%, color-mix(in srgb, var(--panel) 45%, transparent) 82%, transparent); }
+      .plans { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.1rem; align-items: stretch; }
+      .plan { grid-column: span 2; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 1.7rem 1.6rem; position: relative; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+      .plan:hover { transform: translateY(-6px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+      .plan.wide { grid-column: span 3; }
+      @media (max-width: 980px) { .plan, .plan.wide { grid-column: span 3; } .plan:last-child { grid-column: span 6; } }
+      @media (max-width: 640px) { .plan, .plan.wide, .plan:last-child { grid-column: span 6; } }
+      .plan.featured { border: 1.5px solid var(--accent); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, var(--panel)), var(--panel) 55%); box-shadow: 0 18px 44px rgba(56, 225, 255, 0.14); }
+      .badge {
+        position: absolute; top: -0.85rem; left: 1.6rem;
+        font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+        background: var(--accent); color: #04121c; padding: 0.32rem 0.75rem; border-radius: 999px;
+      }
+      .badge.amber { background: var(--amber); color: #241300; }
+      .plan .pname { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+      .plan.featured .pname { color: var(--accent); }
+      .price { display: flex; align-items: baseline; gap: 0.45rem; margin: 0.7rem 0 0.2rem; }
+      .price .amount { font-family: "Bricolage Grotesque", sans-serif; font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; }
+      .price .cur { font-weight: 700; color: var(--ink-2); font-size: 0.95rem; }
+      .plan .ptag { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 1.2rem; }
+      .plan ul { list-style: none; margin: 0 0 1.6rem; padding: 1.2rem 0 0; border-top: 1px dashed var(--line-strong); display: grid; gap: 0.62rem; }
+      .plan li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.96rem; color: var(--ink-2); }
+      .plan li svg { flex: none; margin-top: 0.22rem; color: var(--wa); }
+      .plan li.no { color: var(--ink-3); }
+      .plan li.no svg { color: var(--ink-3); }
+      .plan li b { color: var(--ink); font-weight: 600; }
+      .plan .btn { margin-top: auto; width: 100%; }
+      .plan .btn-plan { background: var(--panel-2); border: 1px solid var(--line-strong); color: var(--ink); }
+      .plan .btn-plan:hover { border-color: var(--wa); color: var(--wa); transform: translateY(-2px); }
+      .plan.featured .btn-plan { background: var(--wa); border-color: transparent; color: #04160b; box-shadow: 0 10px 24px rgba(37, 211, 102, 0.3); }
+      .plan.featured .btn-plan:hover { color: #04160b; }
+      .plans-note { margin-top: 1.4rem; text-align: center; color: var(--ink-3); font-size: 0.95rem; }
+      .plans-note b { color: var(--ink-2); }
+
+      /* ---------- process ---------- */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; counter-reset: step; }
+      @media (max-width: 980px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+      .step { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.4rem; background: color-mix(in srgb, var(--panel) 65%, transparent); position: relative; }
+      .step .num { font-family: "JetBrains Mono", monospace; font-size: 2rem; font-weight: 700; color: transparent; -webkit-text-stroke: 1.5px var(--accent); display: block; margin-bottom: 0.8rem; }
+      .step h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.35rem; }
+      .step p { color: var(--ink-2); font-size: 0.94rem; }
+
+      /* draft banner */
+      .draft {
+        border-radius: 26px; padding: clamp(1.8rem, 4.5vw, 3rem);
+        background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 16%, var(--panel)), var(--panel) 60%);
+        border: 1px solid var(--line-strong);
+        display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 2rem; align-items: center;
+      }
+      @media (max-width: 760px) { .draft { grid-template-columns: 1fr; } }
+      .draft h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; margin-bottom: 0.6rem; }
+      .draft p { color: var(--ink-2); max-width: 32rem; }
+      .draft .price-free { text-align: center; }
+      .draft .price-free .big { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(3rem, 7vw, 4.4rem); font-weight: 800; color: var(--accent); line-height: 1; }
+      .draft .price-free .small { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin-top: 0.4rem; }
+
+      /* ---------- maintenance ---------- */
+      .maint { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+      @media (max-width: 720px) { .maint { grid-template-columns: 1fr; } }
+      .maint-card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 1.8rem; display: flex; flex-direction: column; gap: 0.4rem; transition: transform .2s ease, border-color .2s ease; }
+      .maint-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+      .maint-card .per { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+      .maint-card .mprice { font-family: "Bricolage Grotesque", sans-serif; font-size: 2.3rem; font-weight: 800; }
+      .maint-card .mprice small { font-size: 1rem; font-weight: 600; color: var(--ink-2); }
+      .maint-card p { color: var(--ink-2); font-size: 0.97rem; }
+      .maint-card .save { color: var(--wa); font-weight: 700; font-size: 0.92rem; }
+      .maint-includes { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.55rem; }
+      .chip { border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.45rem 0.95rem; font-size: 0.88rem; font-weight: 600; color: var(--ink-2); background: color-mix(in srgb, var(--panel) 60%, transparent); }
+
+      /* ---------- info ---------- */
+      .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      @media (max-width: 860px) { .info-grid { grid-template-columns: 1fr; } }
+      .info-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem 1.5rem; background: var(--panel); }
+      .info-card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); margin-bottom: 1rem; }
+      .info-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.45rem; }
+      .info-card p { color: var(--ink-2); font-size: 0.95rem; }
+      .info-card p b { color: var(--ink); }
+      .info-card code { font-family: "JetBrains Mono", monospace; font-size: 0.85em; background: var(--panel-2); border: 1px solid var(--line); padding: 0.1rem 0.4rem; border-radius: 6px; color: var(--accent); }
+
+      /* ---------- contact ---------- */
+      .contact {
+        text-align: center; border-radius: 28px; padding: clamp(2.4rem, 6vw, 4.2rem) clamp(1.4rem, 5vw, 3rem);
+        background: radial-gradient(560px 300px at 50% -40px, rgba(37, 211, 102, 0.16), transparent 70%), var(--panel);
+        border: 1px solid var(--line-strong);
+      }
+      .contact h2 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; margin-bottom: 0.8rem; }
+      .contact p { color: var(--ink-2); max-width: 36rem; margin: 0 auto 1.8rem; font-size: 1.05rem; }
+      .contact .phone { display: block; margin-top: 1.3rem; font-family: "JetBrains Mono", monospace; font-size: 1.05rem; color: var(--ink-2); text-decoration: none; }
+      .contact .phone b { color: var(--ink); }
+      .contact .hours { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-3); }
+
+      footer { border-top: 1px solid var(--line); padding: 1.8rem 0 6.5rem; }
+      .foot { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; align-items: center; justify-content: space-between; color: var(--ink-3); font-size: 0.9rem; }
+      .foot .brand { font-size: 1.05rem; color: var(--ink); }
+      .foot .brand .mark-img { width: 34px; height: 34px; }
+
+      /* floating WA */
+      .wa-float {
+        position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60;
+        width: 60px; height: 60px; border-radius: 50%;
+        background: var(--wa); color: #04160b; display: grid; place-items: center;
+        box-shadow: 0 14px 32px rgba(37, 211, 102, 0.45);
+        animation: pulse 2.2s ease-in-out infinite;
+        transition: transform .18s ease;
+      }
+      .wa-float:hover { transform: scale(1.08); }
+
+      /* reveal animation */
+      .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+      .reveal.in { opacity: 1; transform: none; }
+      .reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; } .reveal.d3 { transition-delay: .24s; } .reveal.d4 { transition-delay: .32s; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .codewin, .hero-logo, .marquee-track, .hero-tag .dot, .wa-float, .caret { animation: none; }
+      }
+    
+      /* ---------- 4 páginas (SPA por hash) ---------- */
+      .page { display: none; }
+      .page.active { display: block; animation: pageIn .45s cubic-bezier(.2,.7,.3,1); }
+      @keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .nav nav a.nav-link { position: relative; }
+      .nav nav a.nav-link.active {
+        color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent);
+        box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 18px rgba(56,225,255,.18);
+      }
+      .nav nav a.nav-link.active::after {
+        content: ""; position: absolute; left: 0.8rem; right: 0.8rem; bottom: 0.32rem; height: 2px;
+        border-radius: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent);
+      }
+      .page-head { padding: clamp(2.2rem, 5vw, 3.4rem) 0 0; }
+      .page-head h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; margin: 0.6rem 0 0.6rem; }
+      .page-head p { color: var(--ink-2); font-size: 1.05rem; max-width: 42rem; }
+      /* tarjetas para viajar entre páginas */
+      .page-nav { padding: 0 0 clamp(3rem, 6vw, 4.5rem); }
+      .page-nav-label { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1rem; }
+      .page-nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      @media (max-width: 760px) { .page-nav-grid { grid-template-columns: 1fr; } }
+      .page-card {
+        display: flex; align-items: center; gap: 1rem; text-decoration: none;
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 1.15rem 1.25rem; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      }
+      .page-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 16px 34px rgba(56,225,255,.16); }
+      .page-card .pc-ic { width: 46px; height: 46px; flex: none; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+      .page-card b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.08rem; }
+      .page-card span { display: block; color: var(--ink-2); font-size: 0.9rem; line-height: 1.4; }
+      .page-card .pc-arrow { margin-left: auto; color: var(--accent); flex: none; font-size: 1.3rem; }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; }
+      .foot-links a { color: var(--ink-2); text-decoration: none; font-weight: 600; }
+      .foot-links a:hover, .foot-links a.active { color: var(--accent); }
+      @media (prefers-reduced-motion: reduce) { .page.active { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="bf-topbar" id="promo-topbar" role="banner"><b id="promo-topbar-name">BLACK FRIDAY:</b> <span id="promo-topbar-text">20% de descuento en todos los planes</span> — <a href="https://supercarlos64-creatorlink.github.io/pruebas-planes/">Ver precios con descuento</a></div>
+
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="https://supercarlos64-creatorlink.github.io/pruebas-sibajatech/" aria-label="Sibaja Tech, inicio">
+          <img class="mark-img" src="logo-sibaja-tech.png" alt="" width="880" height="880" />
+          <span>Sibaja <em>Tech</em></span>
+        </a>
+        <nav aria-label="Páginas">
+          <a class="nav-link active" data-nav="inicio" href="https://supercarlos64-creatorlink.github.io/pruebas-sibajatech/">Inicio</a>
+          <a class="nav-link" data-nav="planes" href="https://supercarlos64-creatorlink.github.io/pruebas-planes/">Planes</a>
+          <a class="nav-link" data-nav="proceso" href="https://supercarlos64-creatorlink.github.io/pruebas-proceso/">Proceso</a>
+          <a class="nav-link" data-nav="contacto" href="https://supercarlos64-creatorlink.github.io/pruebas-contacto/">Contacto</a>
+          <a class="btn btn-wa btn-nav" href="https://wa.me/525665359955?text=Hola%20Sibaja%20Tech%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.58 1.81-1.13.35-.56.35-1.03.25-1.13-.11-.1-.23-.16-.48-.29z"/></svg>
+            Cotizar
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="app">
+      <div class="page active" data-page="inicio" id="page-inicio">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="hero-tag"><span class="dot"></span> Atención hoy · 3:00 p.m. a 8:00 p.m.</span>
+
+            <div class="bf-banner" id="promo-banner" aria-labelledby="bf-titulo">
+              <div class="bf-banner-top">
+                <strong id="bf-titulo">Black Friday</strong>
+                <span id="promo-pct-label">-20% en todos los planes</span>
+              </div>
+              <div class="bf-banner-body">
+                <p id="promo-desc">Por tiempo limitado: <span class="bf-off">20% de descuento</span> en los 5 planes. El precio tachado es el normal y el precio grande es <b>lo que pagas hoy</b>.</p>
+                <div class="countdown" id="promo-countdown" role="timer" aria-label="Tiempo restante de la oferta">
+                  <div class="cd-box"><span class="num" id="cd-days">--</span><span class="lbl">Días</span></div>
+                  <div class="cd-box"><span class="num" id="cd-hours">--</span><span class="lbl">Horas</span></div>
+                  <div class="cd-box"><span class="num" id="cd-mins">--</span><span class="lbl">Min</span></div>
+                  <div class="cd-box"><span class="num" id="cd-secs">--</span><span class="lbl">Seg</span></div>
+                </div>
+                <p class="bf-ends" id="bf-ends">Termina el lunes 7 de diciembre de 2026 a las 11:59 p.m. · Hora de Ciudad de México</p>
+                <p class="bf-next" id="promo-next">Y atento: en <b>Año Nuevo el descuento sube a 30%</b>, del 1 al 15 de enero de 2027.</p>
+              </div>
+            </div>
+
+            <h1>Tu negocio en internet, <span class="hl">vendiendo 24/7</span></h1>
+            <p class="hero-sub">Diseñamos páginas web sencillas, funcionales y adaptables a dispositivos móviles. Tus clientes te encuentran, ven lo que ofreces y te escriben por WhatsApp con un solo toque.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-wa" href="https://wa.me/525665359955?text=Hola%20Sibaja%20Tech%2C%20quiero%20mi%20borrador%20gratis%20de%20p%C3%A1gina%20web." target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.58 1.81-1.13.35-.56.35-1.03.25-1.13-.11-.1-.23-.16-.48-.29z"/></svg>
+                Quiero mi borrador gratis
+              </a>
+              <a class="btn btn-ghost" href="https://supercarlos64-creatorlink.github.io/pruebas-planes/">Ver planes y precios</a>
+            </div>
+            <div class="hero-points">
+              <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Borrador sin costo</span>
+              <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 50% al inicio, 50% al entregar</span>
+              <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span id="hero-from-price">Desde $319 MXN con Black Friday</span></span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img class="hero-logo" src="logo-sibaja-tech.png" alt="Logo de Sibaja Tech: una letra S formada por circuitos en tonos cian y turquesa dentro de un círculo" width="880" height="880" />
+            <div class="codewin" aria-hidden="true">
+            <div class="codewin-bar"><i></i><i></i><i></i><span>tu-negocio.js — Sibaja Tech</span></div>
+            <pre><code><span class="tk-k">const</span> <span class="tk-p">tuNegocio</span> = {
+  pagina: <span class="tk-s">"profesional"</span>,
+  celular: <span class="tk-s">"100% adaptable"</span>,
+  whatsapp: <span class="tk-s">"botón directo"</span>,
+  ventas: <span class="tk-s">"24/7, sin cerrar"</span>
+};
+
+<span class="tk-c">// Así de simple:</span>
+<span class="tk-v">publicar</span>(tuNegocio); <span class="caret"></span></code></pre>
+            <div class="codewin-foot"><span class="ok">✓ Publicado</span> Tu página está en línea y recibiendo clientes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span><span id="marquee-promo">Black Friday -20%</span> <b>✦</b> Diseño web <b>✦</b> Botón de WhatsApp <b>✦</b> Adaptable a celular <b>✦</b> Tiendas en línea <b>✦</b> Borrador gratis <b>✦</b> Mantenimiento incluido <b>✦</b></span>
+        </div>
+      </div>
+
+      <!-- BENEFITS -->
+      <section aria-labelledby="beneficios-titulo">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="sec-kicker">// Por qué con nosotros</span>
+            <h2 id="beneficios-titulo">Una página que trabaja por ti</h2>
+            <p>No es solo “estar en internet”: es que tus clientes te encuentren, confíen en tu negocio y te contacten sin fricción.</p>
+          </div>
+          <div class="benefits">
+            <article class="benefit reveal">
+              <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+              <h3>Pensada para celular</h3>
+              <p>La mayoría de tus clientes navega desde el teléfono. Tu página se ve perfecta en cualquier pantalla.</p>
+            </article>
+            <article class="benefit reveal d1">
+              <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+              <h3>WhatsApp directo</h3>
+              <p>Botón de contacto en toda la página: el cliente toca y ya está escribiéndote. Sin formularios aburridos.</p>
+            </article>
+            <article class="benefit reveal d2">
+              <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+              <h3>Rápida y ligera</h3>
+              <p>Código limpio y optimizado para que tu página abra al instante, incluso con datos móviles.</p>
+            </article>
+            <article class="benefit reveal d3">
+              <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <h3>Mantenimiento incluido</h3>
+              <p>Todos los planes incluyen meses de mantenimiento: actualizamos textos, fotos y precios por ti.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      
+          <div class="wrap page-nav" style="padding-top:0;">
+            <p class="page-nav-label">// Sigue explorando</p>
+            <div class="page-nav-grid">
+            <a class="page-card" href="https://supercarlos64-creatorlink.github.io/pruebas-planes/"><span class="pc-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><b>Ver Planes y precios</b><span>Los 5 planes con el descuento y el cronómetro de la promo.</span></span><span class="pc-arrow" aria-hidden="true">→</span></a>
+            <a class="page-card" href="https://supercarlos64-creatorlink.github.io/pruebas-proceso/"><span class="pc-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span><span><b>Cómo trabajamos</b><span>Los 4 pasos y tu borrador gratis sin compromiso.</span></span><span class="pc-arrow" aria-hidden="true">→</span></a>
+            <a class="page-card" href="https://supercarlos64-creatorlink.github.io/pruebas-contacto/"><span class="pc-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span><b>Contacto y pago</b><span>WhatsApp, horario, pago 50/50 y el dominio.</span></span><span class="pc-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+      </div>
+      
+      
+      
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="https://supercarlos64-creatorlink.github.io/pruebas-sibajatech/" aria-label="Sibaja Tech">
+          <img class="mark-img" src="logo-sibaja-tech.png" alt="" width="880" height="880" />
+          <span>Sibaja <em>Tech</em></span>
+        </a>
+        <nav class="foot-links" aria-label="Páginas del sitio"><a data-nav="inicio" href="https://supercarlos64-creatorlink.github.io/pruebas-sibajatech/">Inicio</a><a data-nav="planes" href="https://supercarlos64-creatorlink.github.io/pruebas-planes/">Planes</a><a data-nav="proceso" href="https://supercarlos64-creatorlink.github.io/pruebas-proceso/">Proceso</a><a data-nav="contacto" href="https://supercarlos64-creatorlink.github.io/pruebas-contacto/">Contacto</a></nav>
+        <span>Diseño web para negocios · Páginas sencillas, funcionales y adaptables a celular</span>
+        <span class="mono">Atención: 3:00 p.m. – 8:00 p.m.</span>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/525665359955?text=Hola%20Sibaja%20Tech%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.58 1.81-1.13.35-.56.35-1.03.25-1.13-.11-.1-.23-.16-.48-.29z"/></svg>
+    </a>
+
+    <script>
+      // Duplicate marquee content so the loop is seamless.
+      (function () {
+        var track = document.getElementById('marqueeTrack');
+        if (track) track.innerHTML += track.innerHTML;
+      })();
+
+      // Scroll-reveal for elements with .reveal (respects reduced motion via CSS fallback).
+      (function () {
+        var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+        function showAll() { els.forEach(function (el) { el.classList.add('in'); }); }
+        if (!('IntersectionObserver' in window)) { showAll(); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px 120px 0px' });
+        els.forEach(function (el) { io.observe(el); });
+        // Safety net: content must never stay hidden if the observer
+        // doesn't fire (print, full-page capture, odd webviews).
+        setTimeout(showAll, 2600);
+      })();
+
+      // Promo automática por fecha (hora de Ciudad de México, UTC-6).
+      // - Black Friday 20%: hasta el lun 7 dic 2026, 11:59 p.m.
+      // - Precios normales: 8 al 31 dic 2026 (con aviso de la próxima promo).
+      // - Año Nuevo 30%: 1 al 15 ene 2027, con su propio cronómetro.
+      // - Precios normales: desde el 16 ene 2027.
+      // La página decide sola según la fecha/hora del visitante; nadie la toca.
+      (function () {
+        var BF_END = new Date('2026-12-07T23:59:59-06:00').getTime();
+        var NY_START = new Date('2027-01-01T00:00:00-06:00').getTime();
+        var NY_END = new Date('2027-01-15T23:59:59-06:00').getTime();
+        var WA = 'https://wa.me/525665359955';
+
+        function phaseAt(now) {
+          if (now <= BF_END) return 'bf';
+          if (now >= NY_START && now <= NY_END) return 'ny';
+          if (now < NY_START) return 'soon'; // diciembre: precios normales, viene Año Nuevo
+          return 'normal'; // desde el 16 de enero de 2027
+        }
+        function fmt(n) { return '$' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+        var topbar = document.getElementById('promo-topbar');
+        var topbarName = document.getElementById('promo-topbar-name');
+        var topbarText = document.getElementById('promo-topbar-text');
+        var banner = document.getElementById('promo-banner');
+        var titleEl = document.getElementById('bf-titulo');
+        var pctLabel = document.getElementById('promo-pct-label');
+        var descEl = document.getElementById('promo-desc');
+        var endsEl = document.getElementById('bf-ends');
+        var nextEl = document.getElementById('promo-next');
+        var countdownEl = document.getElementById('promo-countdown');
+        var dEl = document.getElementById('cd-days');
+        var hEl = document.getElementById('cd-hours');
+        var mEl = document.getElementById('cd-mins');
+        var sEl = document.getElementById('cd-secs');
+        var heroFrom = document.getElementById('hero-from-price');
+        var kicker = document.getElementById('plans-kicker');
+        var intro = document.getElementById('plans-intro');
+        var nextNote = document.getElementById('plans-next-note');
+        var plans = Array.prototype.slice.call(document.querySelectorAll('.plan[data-base]'));
+        if (!dEl || !hEl || !mEl || !sEl) return;
+
+        var currentPhase = null;
+        var countdownTarget = null;
+
+        function applyPrices(pct, promoName) {
+          plans.forEach(function (card) {
+            var base = parseInt(card.getAttribute('data-base'), 10);
+            var planName = card.getAttribute('data-plan');
+            var amountEl = card.querySelector('.price .amount');
+            var oldEl = card.querySelector('.price-old');
+            var badgeEl = card.querySelector('.off-badge');
+            var btnEl = card.querySelector('.btn-plan');
+            var finalPrice = pct > 0 ? Math.floor(base * (1 - pct / 100)) : base;
+            if (amountEl) amountEl.textContent = fmt(finalPrice);
+            if (pct > 0) {
+              if (badgeEl) {
+                badgeEl.textContent = '-' + pct + '% ' + promoName;
+                badgeEl.classList.toggle('ny', promoName === 'Año Nuevo');
+                badgeEl.classList.remove('promo-hidden');
+              }
+              if (oldEl) {
+                oldEl.innerHTML = 'Antes <s>' + fmt(base) + ' MXN</s> · <span class="save">Ahorras ' + fmt(base - finalPrice) + '</span>';
+                oldEl.classList.remove('promo-hidden');
+              }
+              if (btnEl) {
+                btnEl.textContent = 'Quiero ' + planName + ' — ' + fmt(finalPrice);
+                btnEl.setAttribute('href', WA + '?text=' + encodeURIComponent('Hola Sibaja Tech, me interesa ' + planName + ' con ' + promoName + ' a ' + fmt(finalPrice) + ' MXN (antes ' + fmt(base) + ').'));
+              }
+            } else {
+              if (badgeEl) badgeEl.classList.add('promo-hidden');
+              if (oldEl) oldEl.classList.add('promo-hidden');
+              if (btnEl) {
+                btnEl.textContent = 'Quiero ' + planName + ' — ' + fmt(finalPrice);
+                btnEl.setAttribute('href', WA + '?text=' + encodeURIComponent('Hola Sibaja Tech, me interesa ' + planName + ' a ' + fmt(base) + ' MXN.'));
+              }
+            }
+          });
+        }
+
+        function setMarquee(text) {
+          Array.prototype.forEach.call(document.querySelectorAll('#marquee-promo'), function (el) { el.textContent = text; });
+        }
+
+        function applyPhase(phase) {
+          currentPhase = phase;
+          if (banner) banner.classList.remove('ny', 'soon');
+          if (topbar) topbar.classList.remove('ny');
+          if (phase === 'bf') {
+            countdownTarget = BF_END;
+            if (topbar) topbar.classList.remove('promo-hidden');
+            if (topbarName) topbarName.textContent = 'BLACK FRIDAY:';
+            if (topbarText) topbarText.textContent = '20% de descuento en todos los planes';
+            if (banner) banner.classList.remove('promo-hidden');
+            if (titleEl) titleEl.textContent = 'Black Friday';
+            if (pctLabel) pctLabel.textContent = '-20% en todos los planes';
+            if (descEl) descEl.innerHTML = 'Por tiempo limitado: <span class="bf-off">20% de descuento</span> en los 5 planes. El precio tachado es el normal y el precio grande es <b>lo que pagas hoy</b>.';
+            if (countdownEl) { countdownEl.classList.remove('promo-hidden'); countdownEl.setAttribute('aria-label', 'Tiempo restante de la oferta de Black Friday'); }
+            if (endsEl) endsEl.textContent = 'Termina el lunes 7 de diciembre de 2026 a las 11:59 p.m. · Hora de Ciudad de México';
+            if (nextEl) { nextEl.classList.remove('promo-hidden'); nextEl.innerHTML = 'Y atento: en <b>Año Nuevo el descuento sube a 30%</b>, del 1 al 15 de enero de 2027.'; }
+            applyPrices(20, 'Black Friday');
+            if (heroFrom) heroFrom.textContent = 'Desde $319 MXN con Black Friday';
+            setMarquee('Black Friday -20%');
+            if (kicker) kicker.textContent = '// Planes disponibles · Black Friday -20%';
+            if (intro) intro.innerHTML = '<strong style="color:var(--ink);">Black Friday: 20% de descuento ya aplicado.</strong> Ves el precio normal tachado y el precio final con descuento. Todos incluyen diseño adaptable a celular y botón directo a WhatsApp. La oferta termina el lunes 7 de diciembre de 2026 a las 11:59 p.m. (CDMX).';
+            if (nextNote) { nextNote.classList.remove('promo-hidden'); nextNote.innerHTML = 'Próxima promo: <b>Año Nuevo con 30% de descuento</b>, del 1 al 15 de enero de 2027.'; }
+            document.title = 'Sibaja Tech — Black Friday 20% · Páginas web para tu negocio';
+          } else if (phase === 'ny') {
+            countdownTarget = NY_END;
+            if (topbar) { topbar.classList.remove('promo-hidden'); topbar.classList.add('ny'); }
+            if (topbarName) topbarName.textContent = 'AÑO NUEVO:';
+            if (topbarText) topbarText.textContent = '30% de descuento en todos los planes';
+            if (banner) { banner.classList.remove('promo-hidden'); banner.classList.add('ny'); }
+            if (titleEl) titleEl.textContent = 'Año Nuevo';
+            if (pctLabel) pctLabel.textContent = '-30% en todos los planes';
+            if (descEl) descEl.innerHTML = '¡Feliz Año Nuevo! Por tiempo limitado: <span class="bf-off">30% de descuento</span> en los 5 planes, el mayor del año. El precio tachado es el normal y el precio grande es <b>lo que pagas hoy</b>.';
+            if (countdownEl) { countdownEl.classList.remove('promo-hidden'); countdownEl.setAttribute('aria-label', 'Tiempo restante de la oferta de Año Nuevo'); }
+            if (endsEl) endsEl.textContent = 'Termina el viernes 15 de enero de 2027 a las 11:59 p.m. · Hora de Ciudad de México';
+            if (nextEl) nextEl.classList.add('promo-hidden');
+            applyPrices(30, 'Año Nuevo');
+            if (heroFrom) heroFrom.textContent = 'Desde $279 MXN con Año Nuevo';
+            setMarquee('Año Nuevo -30%');
+            if (kicker) kicker.textContent = '// Planes disponibles · Año Nuevo -30%';
+            if (intro) intro.innerHTML = '<strong style="color:var(--ink);">Año Nuevo: 30% de descuento ya aplicado.</strong> Ves el precio normal tachado y el precio final con descuento. Todos incluyen diseño adaptable a celular y botón directo a WhatsApp. La oferta termina el viernes 15 de enero de 2027 a las 11:59 p.m. (CDMX).';
+            if (nextNote) nextNote.classList.add('promo-hidden');
+            document.title = 'Sibaja Tech — Año Nuevo 30% · Páginas web para tu negocio';
+          } else if (phase === 'soon') {
+            countdownTarget = NY_START;
+            if (topbar) topbar.classList.add('promo-hidden');
+            if (banner) { banner.classList.remove('promo-hidden'); banner.classList.add('soon'); }
+            if (titleEl) titleEl.textContent = 'Precios normales';
+            if (pctLabel) pctLabel.textContent = 'Próxima promo: Año Nuevo -30%';
+            if (descEl) descEl.innerHTML = 'El Black Friday terminó y hoy todos los planes están a <b>precio normal</b>. Pero viene algo mejor: del <span class="bf-off">1 al 15 de enero de 2027</span> el descuento de <b>Año Nuevo será de 30%</b> en todos los planes.';
+            if (countdownEl) { countdownEl.classList.remove('promo-hidden'); countdownEl.setAttribute('aria-label', 'Tiempo para que empiece la oferta de Año Nuevo'); }
+            if (endsEl) endsEl.textContent = 'Falta para que empiece · 1 de enero de 2027, 12:00 a.m. · Hora de Ciudad de México';
+            if (nextEl) nextEl.classList.add('promo-hidden');
+            applyPrices(0, '');
+            if (heroFrom) heroFrom.textContent = 'Desde $399 MXN';
+            setMarquee('Diseño web para tu negocio');
+            if (kicker) kicker.textContent = '// Planes disponibles';
+            if (intro) intro.innerHTML = 'Todos los planes incluyen diseño adaptable a celular y botón directo a WhatsApp. Hoy están a <strong style="color:var(--ink);">precio normal</strong>: la próxima promo llega sola el 1 de enero de 2027.';
+            if (nextNote) { nextNote.classList.remove('promo-hidden'); nextNote.innerHTML = 'Próxima promo: <b>Año Nuevo con 30% de descuento</b>, del 1 al 15 de enero de 2027.'; }
+            document.title = 'Sibaja Tech — Páginas web para tu negocio';
+          } else {
+            countdownTarget = null;
+            if (topbar) topbar.classList.add('promo-hidden');
+            if (banner) banner.classList.add('promo-hidden');
+            applyPrices(0, '');
+            if (heroFrom) heroFrom.textContent = 'Desde $399 MXN';
+            setMarquee('Diseño web para tu negocio');
+            if (kicker) kicker.textContent = '// Planes disponibles';
+            if (intro) intro.innerHTML = 'Todos los planes incluyen diseño adaptable a celular y botón directo a WhatsApp, a <strong style="color:var(--ink);">precio normal</strong>.';
+            if (nextNote) nextNote.classList.add('promo-hidden');
+            document.title = 'Sibaja Tech — Páginas web para tu negocio';
+          }
+        }
+
+        function tick() {
+          var now = Date.now();
+          var phase = phaseAt(now);
+          if (phase !== currentPhase) applyPhase(phase);
+          if (!countdownTarget) return;
+          var diff = countdownTarget - now;
+          if (diff <= 0) {
+            // El límite se alcanzó con la página abierta: recalcular la fase al instante.
+            applyPhase(phaseAt(Date.now()));
+            return;
+          }
+          dEl.textContent = pad(Math.floor(diff / 86400000));
+          hEl.textContent = pad(Math.floor(diff % 86400000 / 3600000));
+          mEl.textContent = pad(Math.floor(diff % 3600000 / 60000));
+          sEl.textContent = pad(Math.floor(diff % 60000 / 1000));
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+    </script>
+  
+    
+  </body>
+</html>
